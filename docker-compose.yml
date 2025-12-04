@@ -1,0 +1,32 @@
+version: '3.7'
+
+services:
+  postgres_2025_js:
+    image: postgres:15
+    container_name: postgres-db_2025_js
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: prisma
+    ports:
+      - "5432:5432"
+    networks:
+      - prisma-network_2025_js
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shop"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+    volumes:
+      - postgres_data_2025_js:/var/lib/postgresql/data
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  prisma-network_2025_js:
+
+volumes:
+  postgres_data_2025_js:
